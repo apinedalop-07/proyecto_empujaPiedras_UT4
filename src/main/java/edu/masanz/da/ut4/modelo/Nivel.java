@@ -9,6 +9,9 @@ public class Nivel {
     private String titulo;
     private String nivel;
     private int numNivel;
+    private String nivelInicial;
+    private int filas;
+    private int columnas;
 
     public Nivel(String titulo, String nivel, int numNivel) {
         this.titulo = titulo;
@@ -17,11 +20,29 @@ public class Nivel {
     }
 
     public Personaje buscarPersonaje() {
-        return null;
+
+       int posicion = nivel.indexOf(Const.JUGADOR);
+
+       if (posicion == -1){
+           return null;
+       }
+
+       int fila = posicion / (columnas + 1);
+       int columna = posicion % (columnas + 1);
+
+       return new Personaje(fila, columna);
+
     }
 
     public String obtenerCasilla(int fila, int columna) {
-        return null;
+
+        if (!contiene(fila, columna)){
+            return null;
+        }
+
+        int posicion = fila * (columnas + 1) + columna;
+
+        return  nivel.substring(posicion, posicion + 1);
     }
 
     public void modificarCasilla(int fila, int columna, String casilla) {
@@ -32,11 +53,11 @@ public class Nivel {
     }
 
     public int getFilas() {
-        return 0;
+       return filas;
     }
 
     public int getColumnas() {
-        return 0;
+        return columnas;
     }
 
     public boolean estaTerminada() {
@@ -54,7 +75,7 @@ public class Nivel {
     }
 
     public String getTitulo() {
-        return null;
+        return titulo;
     }
 
     public void reiniciar() {
@@ -64,10 +85,10 @@ public class Nivel {
     }
 
     public int getNumNivel() {
-        return 0;
+        return numNivel;
     }
 
     public String getNivelInicial() {
-        return null;
+        return nivelInicial;
     }
 }

@@ -27,5 +27,6 @@ public class Personaje {
     public void setColumna(int columna) {
         this.columna = columna;
     }
+
     //endregion
 }
