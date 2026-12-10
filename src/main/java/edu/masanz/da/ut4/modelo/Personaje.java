@@ -10,11 +10,14 @@ public class Personaje {
         this.columna = columna;
     }
 
+    //region Setters y Getters
+
     public int getFila() {
         return fila;
     }
 
     public void setFila(int fila) {
+        this.fila = fila;
     }
 
     public int getColumna() {
@@ -22,5 +25,7 @@ public class Personaje {
     }
 
     public void setColumna(int columna) {
+        this.columna = columna;
     }
+    //endregion
 }
