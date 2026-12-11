@@ -19,6 +19,17 @@ public class Nivel {
         this.numNivel = numNivel;
     }
 
+    public static void main(String[] args) {
+        String textolvl = "......\n"
+                + "......\n"
+                + ".JP.D.\n"
+                + "......\n"
+                + "......\n";
+        Nivel nivel = new Nivel("prueba", textolvl, 1);
+        Personaje p = nivel.buscarPersonaje();
+        System.out.println(p);
+    }
+
     public Personaje buscarPersonaje() {
 
        int posicion = nivel.indexOf(Const.JUGADOR);

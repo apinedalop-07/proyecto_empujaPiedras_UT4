@@ -29,4 +29,13 @@ public class Personaje {
     }
 
     //endregion
+
+
+    @Override
+    public String toString() {
+        return "Personaje{" +
+                "fila=" + fila +
+                ", columna=" + columna +
+                '}';
+    }
 }
