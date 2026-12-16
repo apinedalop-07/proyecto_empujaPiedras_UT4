@@ -228,10 +228,10 @@ public class Nivel {
 
     public void siguienteNivel() {
         Nivel nivel = Util.generarNivel(numNivel + 1);
-        if (numNivel < 0){
+        if (numNivel <= 0){
             numNivel = 1;
-        } else if (numNivel > 3) {
-            numNivel = 3;
+        } else if (numNivel >= Util.getTotalNiveles()) {
+            return;
         }
 
         nivelInicial = nivel.getNivelInicial();

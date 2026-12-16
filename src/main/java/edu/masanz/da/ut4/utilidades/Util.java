@@ -29,21 +29,14 @@ public class Util {
     }
 
     public static int getTotalNiveles() {
-        int numNiveles = 0;
-        int inicio = 0;
-        int fin = Const.NIVELES.indexOf("---\n");
+        int numNiveles = 1;
+        int posicion = 0;
 
         boolean masNiveles = true;
 
-        while (masNiveles){
-            inicio = fin + 4;
-            fin = Const.NIVELES.indexOf("---\n", inicio); // Solo cuenta dos niveles, hay que corregirlo
-
-            if (fin == -1){ // Porqué -1?
-                masNiveles = false;
-            }
+        while ((posicion = Const.NIVELES.indexOf("---\n", posicion)) != -1){
             numNiveles++;
-
+            posicion += 4;
         }
         return numNiveles;
     }
